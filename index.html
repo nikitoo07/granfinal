@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipo Diamante - La Historia del Bando Diamante</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- PANTALLA DE INICIO (overlay) -->
+    <div id="start-screen">
+        <canvas id="intro-stars-canvas"></canvas>
+        <div class="intro-particles"></div>
+        <div class="start-content">
+            <div class="diamond-logo">◆</div>
+            <h1 class="start-title">¿ESTÁS LISTO PARA EL GRAN FINAL?</h1>
+            <p class="aviso">con sonido ;)</p>
+            <button id="start-button" class="start-btn luminous" aria-label="Iniciar experiencia" role="button">
+                <span class="btn-text">INICIAR LA LEYENDA</span>
+                <div class="btn-glow"></div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Botón de control de música y audio -->
+    <button id="music-toggle" class="music-control hidden" aria-label="Control de música">
+        <span id="music-icon">⏸</span>
+        <div class="music-wave"></div>
+    </button>
+
+    <audio id="background-music" loop>
+        <source src="sounds/asriel.mp3" type="audio/mp3">
+    </audio>
+    <canvas id="stars-canvas"></canvas>
+    
+    <div class="scene scroll-section" id="scene1">
+        <div class="content">
+            <h1 class="title text-glow reveal-text">BANDO DIAMANTE</h1>
+            <p class="story-text intro-text reveal-text">La salvación del mundo comienza aquí.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene2">
+        <div class="dark-energy"></div>
+        <div class="distortion-wave"></div>
+        <div class="content">
+            <p class="story-text reveal-text">El eco de las palabras de Zhanos resonó en la sala principal de la nave nodriza. Su voz grave, cargada de siglos de dolor y poder, se mezclaba con el zumbido de los motores cósmicos y el destello agonizante de las gemas fracturadas.</p>
+            <p class="story-text dramatic-text reveal-text">"Han luchado bien... demasiado bien. Veo en ustedes la esperanza que yo perdí hace mil años, cuando decidí que el universo debía arrodillarse ante mí... o morir en el intento."</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene3">
+        <div class="dark-energy"></div>
+        <div class="revelation-flash"></div>
+        <div class="content">
+            <p class="story-text reveal-text">"Pero sin ella... sin mi hija, jamás habrían llegado hasta aquí. Sí, esa que los entrenó en las sombras, que los inspiró a levantarse cuando todo parecía perdido, que los mantuvo unidos contra mí… es sangre de mi sangre. ¡Es Zhana, mi heredera maldita!"</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffd700;">El silencio desgarró el cosmos. Zhana, aún sangrando por las heridas de batalla, levantó la mirada. Sus ojos brillaban con lágrimas de furia y traición.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene4">
+        <div class="crystal"></div>
+        <div class="content">
+            <p class="story-text reveal-text">Zhanos siguió hablando, y en su voz ya no había solo poder absoluto, sino también el peso de mil años de soledad y remordimiento.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffffff;">"Ella no lo sabía. Le mentí durante toda su vida. Le dije que la rescaté de un planeta moribundo que yo mismo condenó... pero fue para alejarla de mi oscuridad. Cuando apenas era una niña, arranqué una parte de mi propia alma y la sellé dentro de ella. Por eso porta la quinta gema del infinito... la gema del Alma."</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene5">
+        <div class="content">
+            <div class="quote reveal-text">
+                "La alejé de mi lado... porque creí que así la salvaría de convertirse en lo que yo soy. Pero me equivoqué. Ella no solo sobrevivió a mi abandono: se convirtió en todo lo que yo nunca pude ser. Trajo esperanza donde yo solo sembré cenizas y desesperación."<br>
+                <small>— Zhanos, El Titán Maldito</small>
+            </div>
+            <p class="story-text dramatic-text reveal-text">Sus palabras se quebraron por primera vez en mil años, y una lágrima negra como la noche recorrió su rostro. Luego su mirada se endureció de nuevo, cargada de una furia renovada.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene6">
+        <div class="dark-energy"></div>
+        <div class="content">
+            <p class="story-text reveal-text">"Ahora deberán tomar la decisión más importante de sus vidas. ¿Lucharán contra mí, sabiendo que podría destruirlos en un instante… o se unirán a mí contra el verdadero enemigo, el destino que condena a todo el universo a la extinción?"</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ff0000;">El aire se volvió denso y sofocante. La decisión pendía sobre ellos como una guillotina invisible, lista para caer.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene7">
+        <div class="content">
+            <p class="story-text reveal-text">Fue entonces cuando Niko y Zuze dieron un paso adelante, desafiando el terror que paralizaba a todos los demás. Las pantallas del comando explotaron con líneas de código brillante, pulsos de datos que fluían como torrentes de luz.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #4a90e2;">El aire vibró con pulsos de energía digital que parecían latir al ritmo de un corazón colectivo. La esperanza había encontrado su voz.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene8">
+        <div class="content">
+            <div class="quote reveal-text">
+                "No vamos a luchar por el poder, ni por la gloria, ni por el control del universo."<br>
+                <small>— Niko</small>
+            </div>
+            <div class="quote reveal-text">
+                "Vamos a luchar por algo que tú olvidaste hace mucho tiempo... vamos a luchar por la vida misma."<br>
+                <small>— Zuze</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene9">
+        <div class="crystal"></div>
+        <div class="content">
+            <p class="story-text reveal-text">Detrás de ellos, Zhana se incorporó con dificultad, sangre aún goteando de sus heridas. La luz de la quinta gema estalló desde su pecho como una estrella moribunda que se negaba a rendirse ante la oscuridad.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffd700;">Sus manos temblaron mientras se alzaban, y la energía ancestral de la gema del Alma se fusionó con los algoritmos imposibles de los dos programadores. El código digital y la luz cósmica se volvieron uno solo: ciencia y alma entrelazadas en una sinfonía de poder absoluto.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene10">
+        <div class="crystal"></div>
+        <div class="content">
+            <p class="story-text reveal-text">En ese instante, la máquina de Zhanos se apagó con un aullido mecánico que resonó por toda la galaxia. El núcleo de los cinco gramos de materia exótica, capaz de borrar universos enteros, se disolvió en una lluvia brillante de partículas imposibles que cubrió el hangar.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #00ffff;">Como si el propio universo estuviera llorando de alivio tras escapar de su extinción total. Zhanos cayó de rodillas por primera vez en mil años, sus manos temblando al observar cómo su arma definitiva desaparecía entre las manos de quienes alguna vez consideró insignificantes insectos.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene11">
+        <div class="content">
+            <div class="quote reveal-text">
+                "Entonces... después de mil años conquistando galaxias... eso es... eso es el verdadero poder... No la destrucción... sino la unión..."<br>
+                <small>— Zhanos, El Titán Quebrado</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene12">
+        <div class="content">
+            <p class="story-text reveal-text">Zhana se acercó lentamente, cada paso cargado con el peso de una vida de mentiras reveladas. Apoyó su mano temblorosa sobre el hombro del titán caído.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffd700;">"No el poder de destruir mundos, padre... sino el poder de construir esperanza... juntos."</p>
+            <p class="story-text reveal-text">El silencio que había sido guerra se transformó en paz. Por primera vez en milenios, padre e hija compartieron algo más que dolor.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene13">
+        <div class="content">
+            <div class="team-logo reveal-text">◆</div>
+            <p class="story-text reveal-text">Semanas después, de entre las ruinas humeantes del Colegio Inteco, surgió algo nuevo. Fue reconstruido y elevado a un propósito que trascendía la educación: se convirtió en un faro del conocimiento y la unión para toda la galaxia.</p>
+            <p class="story-text dramatic-text reveal-text">La oscuridad había sido vencida, pero la cicatrices permanecían. El verdadero trabajo apenas comenzaba.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene14">
+        <div class="content">
+            <p class="story-text reveal-text">Niko y Zuze encabezaban el proyecto "Horizonte Diamante", una red de vigilancia cuántica que protegía los límites del espacio-tiempo de cualquier intento de desequilibrio. Códigos que nunca dormían, algoritmos que nunca olvidaban.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #4a90e2;">Se convirtieron en los guardianes digitales de un universo que casi perdieron, centinelas eternos en la frontera entre la existencia y el vacío.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene15">
+        <div class="content">
+            <p class="story-text reveal-text">Zhana guiaba a nuevos héroes que surgían de los escombros de un mundo casi destruido, enseñándoles que el código más poderoso no se escribe en una máquina ni se graba en cristales cósmicos, sino en el corazón de quienes se niegan a rendirse.</p>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffd700;">Cada estudiante era una promesa de un futuro mejor. Cada lección, un recordatorio de lo cerca que estuvieron del fin.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene16">
+        <div class="content">
+            <div class="team-logo reveal-text">◆</div>
+            <p class="story-text reveal-text">El Bando Diamante, forjado en las llamas de la casi extinción cuando Zhanos les dio la opción imposible de ayudar a la hija que no sabía que tenía, ya no era solo un grupo de estudiantes: era un juramento eterno.</p>
+            <p class="story-text dramatic-text reveal-text">Un juramento de que, mientras existan quienes crean en la ciencia, la unión y la esperanza contra toda lógica y razón, ningún universo volverá a tambalearse al borde de la aniquilación total.</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene17">
+        <div class="content">
+            <p class="story-text reveal-text">Y así, mientras las estrellas volvían a brillar en una calma frágil, mientras los planetas heridos comenzaban a sanar, la voz de Zhana resonó en la mente de todos los que habían luchado, sufrido y sobrevivido:</p>
+        </div>
+    </div>
+
+    <div class="scene scroll-section" id="scene18">
+        <div class="content">
+            <div class="team-logo reveal-text">◆</div>
+            <div class="quote reveal-text">
+                "Somos el Bando Diamante. Nacimos del fuego y la desesperación. Perdimos casi todo. Pero mientras estemos unidos, mientras recordemos el precio de la supervivencia... el futuro será inquebrantable."<br>
+                <small>— Zhana, La Guardiana del Alma</small>
+            </div>
+            <p class="story-text dramatic-text reveal-text" style="color: #ffd700; margin-top: 3rem;">El eco de sus palabras viajó por el cosmos como un trueno silencioso, una promesa eterna grabada con fuego en el tejido mismo de las estrellas. Nunca olvidarían. Nunca se rendirían.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- Developers section (botones al final de la página) -->
+    <footer class="developers" aria-label="Developers footer">
+        <div class="dev-inner">
+            <h3 class="dev-title">añadenos en ig</h3>
+            <p class="dev-sub">agradecemos que hayas llegado al final de este proyecto, nos hemos esforzado como nunca en esto, y apreciamos mucho que te hayas dado el tiempo de estar aqui <3</p>
+            <p class="dev-sub">siguenos en instagram para mas proyectos que tenemos planeados</p>
+            <div class="dev-buttons">
+                <!-- placeholder links: reemplaza el href con el Instagram del desarrollador -->
+                <a href="https://www.instagram.com/cld.niko/" class="dev-btn" id="dev-ig-1" target="_blank" rel="noopener noreferrer">niko</a>
+                <a href="https://www.instagram.com/el.zuze/" class="dev-btn" id="dev-ig-2" target="_blank" rel="noopener noreferrer">zuze</a>
+                <a href="#" class="dev-btn" id="back-to-top">🔝 Volver arriba</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
